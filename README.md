@@ -1,48 +1,67 @@
 # Deformation Guard
 
-Cars dented by [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) keep a sensible shape.
+Keeps cars believable when they are dented by [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia). Without it, a side of a car can suddenly be pressed in so far that it goes past the driver, for example after a door was open. This add-on removes such false dents and limits how small a car can get.
 
-An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
+This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
 ## What you need
 
-- GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
+- GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
 - [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 - [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) 0.4 by Jéssica Natália.
+- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw), to build the add-on. There is no finished file to download yet.
 
 ## Install
 
 1. Install everything under "What you need".
-2. Build the add-on, see "Build". There are no ready builds here yet.
-3. Close the game and put the `.asi` file and the `.ini` file into a new folder in `modloader`, for example `modloader/Deformation Guard/`.
-4. Start the game. The `.log` file next to the add-on says whether it works. To remove the add-on, delete the files again.
+2. Download this repository and build the add-on, see [Build and tests](#build-and-tests). You get the file `AppRecipes.DeformationGuard.asi`.
+3. Close the game. Make a new folder in `modloader`, for example `modloader/Deformation Guard`, and copy `AppRecipes.DeformationGuard.asi` and `AppRecipes.DeformationGuard.ini` into it.
+4. Start the game. Then open `AppRecipes.DeformationGuard.log`, which is in the same folder. The lines `size limits on` and `saved shape correction on` mean that the add-on works.
 
-I install my own setup with [App Recipes](https://github.com/Jorl17/app-recipes), my personal tool that puts a whole modded game together from a recipe. You do not need it for this add-on.
+To remove the add-on, delete that folder.
 
-## Details
-
-A plugin for GTA San Andreas 1.0 US that works with Proper Vehicle Damage 0.4 by Jéssica Natália. That mod stays unmodified. With any other version of it, the plugin turns itself off.
-
-### What we correct
-
-**Saved shapes.** Proper Vehicle Damage keeps a frame of points for a few cars at a time. When a car leaves that list, its points are saved as fixed positions, and they are put back when the frame is built again, for example just before a hit. The undamaged points are measured from the car as it is at that moment, including open doors. If a door was closed at the save and open at the rebuild, or the other way round, the difference becomes a dent of up to 1.2 m, and the side of the car goes past the driver. We store the undamaged shape at every save and put back only the dents.
-
-**Size limits.** Before each update of the body mesh, we keep every point inside the limits in the `.ini` file and outside the space of the people in the car. Points that are not numbers go back to their undamaged position.
-
-### Files
-
-- `guard.cpp` contains the calculations, without any game code.
-- `plugin.cpp` contains the hooks and the log.
-- `AppRecipes.DeformationGuard.log` is written next to the plugin. A line with "kept only the dents of a saved shape" means that we corrected a saved shape. A line with "LIMITED" means that a size limit applied.
-
-### Build and install
-
-Run `build.sh` with the `bin` folder of llvm-mingw (i686) in PATH. Put the `.asi` and `.ini` files in their own folder in `modloader`.
+I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
 
 ## Settings
 
-`AppRecipes.DeformationGuard.ini` has the settings, each with an explanation.
+The settings are in `AppRecipes.DeformationGuard.ini`:
+
+- `Enabled`: 0 turns the add-on off.
+- `MinWidth`, `MinLength` and `MinHeight`: the smallest size that a dented car can have, in percent of the undamaged car. They can be from 30 to 100.
+- `EnableLog`: 1 writes a line to the log when the dents of a car grow. 0 writes no log.
+
+With [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu) you can change the three sizes while you play.
+
+## How it works
+
+**False dents.** Proper Vehicle Damage uses a frame of points to dent a car, but it has such a frame for only a few cars at a time. When a car leaves that list, the positions of its points are saved, and they are put back when the frame is built again, for example just before a hit. The undamaged points are measured from the car as it is at that moment, including open doors. If a door was shut at the first moment and open at the second, the difference looks like a dent of up to 1.2 m. We remember the undamaged points each time a car is saved and put back only the dents.
+
+**Limits.** Before each update of the car body, we move every point back that is beyond the limits in the settings file or inside the space of the people in the car. Points whose position is not a number go back to their undamaged position.
+
+We change Proper Vehicle Damage only in memory. When it is another version than 0.4, we do nothing.
+
+The log has a line with `kept only the dents of a saved shape` each time we corrected a saved car, and a line with `LIMITED` each time a limit was reached.
+
+`guard.cpp` contains the calculations, and `plugin.cpp` the hooks and the log.
+
+### Offsets in Proper Vehicle Damage.asi 0.4
+
+The offsets count from the start of the loaded file:
+
+| Address | Name in the source | What it is |
+|---|---|---|
+| `0x1B630` | `kRestoreShape` | puts the saved points back |
+| `0x1DE60` | `kSaveShape` | saves the points of a car |
+| `0x68770` | `kUpdateMesh` | updates the body of a car from its points |
+
+## Build and tests
+
+Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+
+    sh build.sh
+
+There is no test for this add-on.
 
 ## Licence
 
-GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods to their authors. This project has no connection to them.
+GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods belong to their authors. This project has no connection to them.
