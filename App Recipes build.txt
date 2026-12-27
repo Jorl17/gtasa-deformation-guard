@@ -1,0 +1,4 @@
+App Recipes Deformation Guard 1.1.1
+Author: App Recipes
+Works with: Proper Vehicle Damage 0.4 by Jessica Natalia (not modified)
+Keeps only the dents when the shape of a car is put back, and limits how small a dented car can get.
