@@ -1,14 +1,14 @@
 # Deformation Guard
 
-Cars dented by Proper Vehicle Damage keep a sensible shape.
+Cars dented by [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) keep a sensible shape.
 
 An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
 
 ## What you need
 
 - GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- [Mod Loader](https://github.com/thelink2012/modloader) and an ASI loader.
-- Proper Vehicle Damage 0.4 by Jéssica Natália ([Patreon](https://www.patreon.com/jessica_natalia)).
+- [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
+- [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) 0.4 by Jéssica Natália.
 
 ## Install
 
