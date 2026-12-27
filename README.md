@@ -34,11 +34,11 @@ With [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu) you can chan
 
 ## How it works
 
-**False dents.** Proper Vehicle Damage uses a frame of points to dent a car, but it has such a frame for only a few cars at a time. When a car leaves that list, the positions of its points are saved, and they are put back when the frame is built again, for example just before a hit. The undamaged points are measured from the car as it is at that moment, including open doors. If a door was shut at the first moment and open at the second, the difference looks like a dent of up to 1.2 m. We remember the undamaged points each time a car is saved and put back only the dents.
+**False dents.** [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) uses a frame of points to dent a car, but it has such a frame for only a few cars at a time. When a car leaves that list, the positions of its points are saved, and they are put back when the frame is built again, for example just before a hit. The undamaged points are measured from the car as it is at that moment, including open doors. If a door was shut at the first moment and open at the second, the difference looks like a dent of up to 1.2 m. We remember the undamaged points each time a car is saved and put back only the dents.
 
 **Limits.** Before each update of the car body, we move every point back that is beyond the limits in the settings file or inside the space of the people in the car. Points whose position is not a number go back to their undamaged position.
 
-We change Proper Vehicle Damage only in memory. When it is another version than 0.4, we do nothing.
+We change [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) only in memory. When it is another version than 0.4, we do nothing.
 
 The log has a line with `kept only the dents of a saved shape` each time we corrected a saved car, and a line with `LIMITED` each time a limit was reached.
 
@@ -56,7 +56,7 @@ The offsets count from the start of the loaded file:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
