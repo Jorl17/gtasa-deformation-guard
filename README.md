@@ -40,7 +40,7 @@ With [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu) you can chan
 
 We change [Proper Vehicle Damage](https://www.patreon.com/jessica_natalia) only in memory. When it is another version than 0.4, we do nothing.
 
-The log has a line with `kept only the dents of a saved shape` each time we corrected a saved car, and a line with `LIMITED` each time a limit was reached.
+In the log, there is a line with `kept only the dents of a saved shape` each time we corrected a saved car, and a line with `LIMITED` each time a limit was reached.
 
 `guard.cpp` contains the calculations, and `plugin.cpp` the hooks and the log.
 
